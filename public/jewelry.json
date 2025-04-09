@@ -1,0 +1,93 @@
+{
+  "rings": [
+    {
+      "id": 1,
+      "name": "Beautiful Ring",
+      "price": 25.00,
+      "image": "/ring-1.png",
+      "backgroundImage": "/bg_ring-1.png",
+      "description": "Amazing handmade pearl ring",
+      "materials": ["beads", "river pearls"],
+      "sizes": [16,17,18],
+      "colors": ["red","gold","silver", "blue"]
+    },
+    {
+      "id": 2,
+      "name": "Better Ring",
+      "price": 22.50,
+      "image": "/ring-2.png",
+      "backgroundImage": "/bg_ring-2.png",
+      "bigImage": "/big_ring-2.jpg",
+      "description": "Amazing handmade pearl ring",
+      "materials": ["beads", "river pearls"],
+      "sizes": [16,17,18],
+      "colors": ["red","gold","silver", "blue"]
+    },
+    {
+      "id": 3,
+      "name": "Ring of the Rings",
+      "price": 25.00,
+      "image": "/ring-3.png",
+      "backgroundImage": "/bg_ring-3.png",
+      "description": "Amazing handmade pearl ring",
+      "materials": ["beads", "river pearls"],
+      "sizes": [16,17,18],
+      "colors": ["red","gold","silver", "blue"]
+    },
+    {
+      "id": 4,
+      "name": "The Best Ring Ever",
+      "price": 25.00,
+      "image": "/ring-4.png",
+      "backgroundImage": "/bg_ring-4.png",
+      "description": "Amazing handmade pearl ring",
+      "materials": ["beads", "river pearls"],
+      "sizes": [16,17,18],
+      "colors": ["red","gold","silver", "blue"]
+    },
+    {
+      "id": 5,
+      "name": "Beautiful Ring",
+      "price": 25.00,
+      "image": "/ring-1.png",
+      "backgroundImage": "/bg_ring-1.png",
+      "description": "Amazing handmade pearl ring",
+      "materials": ["beads", "river pearls"],
+      "sizes": [16,17,18],
+      "colors": ["red","gold","silver", "blue"]
+    },
+    {
+      "id": 6,
+      "name": "Better Ring",
+      "price": 22.50,
+      "image": "/ring-2.png",
+      "backgroundImage": "/bg_ring-2.png",
+      "description": "Amazing handmade pearl ring",
+      "materials": ["beads", "river pearls"],
+      "sizes": [16,17,18],
+      "colors": ["red","gold","silver", "blue"]
+    },
+    {
+      "id": 7,
+      "name": "Ring of the Rings",
+      "price": 25.00,
+      "image": "/ring-3.png",
+      "backgroundImage": "/bg_ring-3.png",
+      "description": "Amazing handmade pearl ring",
+      "materials": ["beads", "river pearls"],
+      "sizes": [16,17,18],
+      "colors": ["red","gold","silver", "blue"]
+    },
+    {
+      "id": 8,
+      "name": "The Best Ring Ever",
+      "price": 25.00,
+      "image": "/ring-4.png",
+      "backgroundImage": "/bg_ring-4.png",
+      "description": "Amazing handmade pearl ring",
+      "materials": ["beads", "river pearls"],
+      "sizes": [16,17,18],
+      "colors": ["red","gold","silver", "blue"]
+    }
+  ]
+}
