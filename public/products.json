@@ -1,0 +1,42 @@
+[
+  {
+    "id": 67358,
+    "name": "Super Dupa",
+    "price": 22,
+    "image": "url",
+    "backgroundImage": "url2",
+    "description": "This is Super Dupa of the Dupas",
+    "materials": [
+      "Shit",
+      "trash"
+    ],
+    "sizes": [
+      17,
+      18
+    ],
+    "colors": [
+      "brown",
+      "black"
+    ]
+  },
+  {
+    "id": 84407,
+    "name": "Super Dupa 2",
+    "price": 25,
+    "image": "url",
+    "backgroundImage": "url2",
+    "description": "This is Super Dupa of the Dupas but Better",
+    "materials": [
+      "Shit",
+      "trash"
+    ],
+    "sizes": [
+      17,
+      18
+    ],
+    "colors": [
+      "brown",
+      "black"
+    ]
+  }
+]

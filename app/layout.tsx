@@ -1,16 +1,24 @@
+
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Comfortaa } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header";
+import Disclaimer from "@/components/Disclaimer";
+import React from "react";
+import Footer from "@/components/Footer";
+import {FilterProvider} from "@/utils/FilterContext";
+import Providers from "@/components/Providers";
+import {UserSessionProvider} from "@/utils/UserSessionContext";
+import ClientLayout from "@/components/ClientLayout";
+import {CartProvider} from "@/app/cart-context";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+
+const  comfortaa = Comfortaa({
+    weight: ['400','500', '600', '700'],
+    subsets: ["latin", "cyrillic"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -22,13 +30,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
+      <html lang="en">
+          <body className={`${comfortaa.className} w-full overflow-x-hidden`}>
+              <Providers>
+                  <FilterProvider>
+                      <UserSessionProvider>
+                          <CartProvider>
+                              <Disclaimer />
+                              <Header/>
+                              <main>
+                                  {children}
+                              </main>
+                              <Footer />
+                          </CartProvider>
+                      </UserSessionProvider>
+                  </FilterProvider>
+              </Providers>
+          </body>
+      </html>
   );
 }

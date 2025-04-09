@@ -1,26 +1,152 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --background_hover: "BCB4A7";
+  --background: #e9e6e1;
+  --foreground: #525a49;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --text_green: #525a49;
+    --text_beige: #e9e6e1;
+    --select_color:"e9e6e1";
+    --beige_hover: #E0D7C8;
+    --background_item: black;
+    --background: #e9e6e1;
+    --foreground: #525a49;
   }
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  font-family: Comfortaa, serif;
+}
+
+@layer utilities {
+  .h1{
+    @apply font-bold text-[32px] text-text_green;
+  }
+  .h2 {
+    @apply font-bold text-[24px] text-text_green;
+  }
+  .h3 {
+    @apply font-semibold text-[18px] text-text_green;
+  }
+  .h4 {
+    @apply font-semibold text-[16px] text-text_green;
+  }
+  .p {
+    @apply font-medium text-[14px] text-text_green;
+  }
+  .header_main_div {
+    @apply h-[133.73px] w-[2025.6px] px-[154.8px] flex flex-row items-start;
+  }
+  .header_inner_div {
+    @apply h-[133.73px] w-[1716px] pb-[10px] flex flex-row;
+  }
+  .header_logo {
+    @apply h-[133.73px] w-[510px] py-[26px] justify-center items-center;
+  }
+  .logo_container {
+    @apply h-[133.73px] w-[189.72px] mr-[10px];
+  }
+  .header_nav_div {
+    @apply h-[133.73px] w-[664px] mr-[10px] py-[79px] items-center;
+  }
+  .buttons_nav_div {
+    @apply h-[84px] w-[664px] px-5 py-5 grid grid-cols-4 gap-10
+  }
+  .nav_button {
+    @apply col-span-1 h-[84px] w-full items-center justify-center;
+  }
+  .button_title {
+    @apply h-full w-full text-[16px] font-semibold text-text_green flex items-center justify-center;
+  }
+  .user_nav_div {
+    @apply h-[133.73px] w-[507px] px-[41px] py-[32px] flex flex-row items-start justify-center;
+  }
+  .user_inner_div {
+    @apply h-[97.25px] w-[425px] py-[34px] flex items-center justify-center;
+  }
+  .user_bar {
+    @apply h-[29.25px] w-[425px] justify-center;
+  }
+  .user_icon_div{
+    @apply h-6 w-6 flex items-center justify-center;
+  }
+  .languages_div {
+    @apply h-[29.25px] w-[89.6px] items-center;
+  }
+  .body_main_container {
+    @apply h-[3600px] w-[2025.6px];
+  }
+  .hero_container {
+    @apply h-230 w-[2025.6px];
+  }
+  .hero_image_container {
+    @apply h-230 w-[2025.6px] px-[170px] py-[82px];
+  }
+  .go_to_the_shop_div {
+    @apply h-[286px] w-166 px-20 pt-20 pb-[50px] flex items-end justify-start absolute;
+  }
+  .gts_text {
+    @apply h-20 w-166 mb-[10px] text-text_beige text-[48px] flex items-center justify-center;
+  }
+  .gts_button {
+    @apply h-[286px] w-166 mb-[10px] bg-none hover:bg-text_beige hover:text-text_green flex items-center justify-center border border-s border-text_beige;
+  }
+  .gts_button_text {
+    @apply h-[36px] w-[221px] text-[32px] text-text_beige hover:text-text_green flex items-center justify-center;
+  }
+  .middle_content_container_top {
+    @apply h-225 w-[2025.6px] px-20;
+  }
+  .middle_content_inner_div {
+    @apply h-225 w-[1865.6px] px-20 flex items-center justify-center;
+  }
+  .middle_content_div {
+    @apply h-225 w-[1705.6px] py-[23px];
+  }
+  .middle_content_left {
+    @apply h-225 w-213 pl-23 flex items-center justify-center;
+  }
+  .middle_content_left_img {
+    @apply h-[854px] w-[829px];
+  }
+  .main_button {
+    @apply w-auto h-auto px-[16px] pb-[6px] pt-[8px] bg-text_green text-text_beige text-[16px] font-bold flex items-center justify-center mb-2.5;
+  }
+  .main_input {
+    @apply w-[400px] h-[36px] border bg-text_beige border-text_green text-[12px] outline-none ring-0;
+  }
+  .main_label {
+    @apply block w-[400px] h-[24px] font-semibold text-text_green text-[14px];
+  }
+  .cart_button {
+    @apply w-6 h-6 rounded-full bg-text_green text-text_beige flex items-center justify-center hover:bg-text_beige hover:text-text_green;
+  }
+  .close_button {
+    @apply absolute z-50 mt-[-12px] mr-[-12px] w-6 h-6 bg-text_green
+    hover:bg-text_beige rounded-full text-text_beige hover:text-text_green
+    flex items-center justify-center transition-colors;
+  }
+  .cart_button-group {
+    @apply absolute opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-[80px] h-6 flex flex-row justify-between;
+  }
+  .thumbnail_bg-image {
+    @apply absolute opacity-0 group-hover:opacity-100 transition-opacity duration-300;
+  }
+
 }

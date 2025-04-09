@@ -1,0 +1,198 @@
+{
+    "example" : [
+    {
+      "date": "2025-03-10",
+      "views": 130,
+      "likes": 120,
+      "sales": 15,
+      "sessionTime": 5.2,
+      "reviews": 10,
+      "comments": {
+        "count": 5,
+        "texts": [
+          "Great product!",
+          "Fast delivery!",
+          "Amazing quality.",
+          "Will buy again.",
+          "Highly recommend!"
+        ]
+      },
+      "rating": 4.5,
+      "location": { "country": "USA", "city": "New York" }
+    },
+    {
+      "date": "2025-03-11",
+      "views": 132,
+      "likes": 140,
+      "sales": 18,
+      "sessionTime": 6.1,
+      "reviews": 12,
+      "comments": {
+        "count": 3,
+        "texts": [
+          "Good but expensive.",
+          "Nice packaging.",
+          "Could be better."
+        ]
+      },
+      "rating": 4.0,
+      "location": { "country": "Canada", "city": "Toronto" }
+    },
+    {
+      "date": "2025-03-12",
+      "views": 123,
+      "likes": 200,
+      "sales": 22,
+      "sessionTime": 7.5,
+      "reviews": 14,
+      "comments": {
+        "count": 6,
+        "texts": [
+          "Love it!",
+          "Perfect for me.",
+          "Superb quality.",
+          "Fast shipping.",
+          "Definitely recommend.",
+          "My favorite store!"
+        ]
+      },
+      "rating": 4.8,
+      "location": { "country": "Germany", "city": "Berlin" }
+    },
+    {
+      "date": "2025-03-13",
+      "views": 169,
+      "likes": 180,
+      "sales": 20,
+      "sessionTime": 6.8,
+      "reviews": 11,
+      "comments": {
+        "count": 4,
+        "texts": [
+          "Good product.",
+          "Worth the price.",
+          "Not bad.",
+          "Satisfied!"
+        ]
+      },
+      "rating": 4.3,
+      "location": { "country": "France", "city": "Paris" }
+    },
+    {
+      "date": "2025-03-14",
+      "views": 144,
+      "likes": 220,
+      "sales": 25,
+      "sessionTime": 8.2,
+      "reviews": 16,
+      "comments": {
+        "count": 8,
+        "texts": [
+          "Excellent!",
+          "Love the color.",
+          "Amazing service!",
+          "I will order more.",
+          "So good!",
+          "Quality is top-notch.",
+          "Very happy!",
+          "Can't wait for the next purchase."
+        ]
+      },
+      "rating": 4.9,
+      "location": { "country": "Spain", "city": "Barcelona" }
+    },
+      {
+        "date": "2025-04-02",
+        "views": 210,
+        "likes": 195,
+        "sales": 25,
+        "sessionTime": 7.2,
+        "reviews": 14,
+        "comments": {
+          "count": 3,
+          "texts": [
+            "Amazing quality!",
+            "Fast shipping.",
+            "Highly recommend."
+          ]
+        },
+        "rating": 4.7,
+        "location": { "country": "Spain", "city": "Madrid" }
+      },
+      {
+        "date": "2025-04-08",
+        "views": 175,
+        "likes": 160,
+        "sales": 18,
+        "sessionTime": 5.9,
+        "reviews": 9,
+        "comments": {
+          "count": 5,
+          "texts": [
+            "Very stylish.",
+            "Good packaging.",
+            "Will buy again.",
+            "Nice material.",
+            "A bit expensive."
+          ]
+        },
+        "rating": 4.2,
+        "location": { "country": "Italy", "city": "Rome" }
+      },
+      {
+        "date": "2025-04-15",
+        "views": 198,
+        "likes": 175,
+        "sales": 22,
+        "sessionTime": 6.4,
+        "reviews": 10,
+        "comments": {
+          "count": 2,
+          "texts": [
+            "Excellent service!",
+            "Very comfortable."
+          ]
+        },
+        "rating": 4.5,
+        "location": { "country": "Germany", "city": "Berlin" }
+      },
+      {
+        "date": "2025-04-21",
+        "views": 220,
+        "likes": 200,
+        "sales": 30,
+        "sessionTime": 7.8,
+        "reviews": 15,
+        "comments": {
+          "count": 4,
+          "texts": [
+            "Super fast delivery.",
+            "Loved the design!",
+            "Better than expected.",
+            "Would buy again."
+          ]
+        },
+        "rating": 4.8,
+        "location": { "country": "United Kingdom", "city": "London" }
+      },
+      {
+        "date": "2025-04-27",
+        "views": 160,
+        "likes": 140,
+        "sales": 17,
+        "sessionTime": 5.5,
+        "reviews": 8,
+        "comments": {
+          "count": 3,
+          "texts": [
+            "Good for the price.",
+            "Looks nice.",
+            "Comfortable fit."
+          ]
+        },
+        "rating": 4.0,
+        "location": { "country": "USA", "city": "Los Angeles" }
+      }
+  ]
+}
+

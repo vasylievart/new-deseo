@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "name": "Sumka",
+    "price": 75.00,
+    "image": "/bag-1.png",
+    "backgroundImage": "/bg-bag-1.png",
+    "description": "This intricately beaded bag, handcrafted with thousands of tiny, shimmering glass beads, catches the light with every movement, creating a dazzling effect.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [40,20,30],
+    "colors": ["red","gold","silver", "blue"]
+  },
+  {
+    "id": 2,
+    "name": "Paket",
+    "price": 68.50,
+    "image": "/bag-2.png",
+    "backgroundImage": "/bg-ring-2.png",
+    "description": "Each bead on this artisanal bag is meticulously hand-sewn, forming a vibrant tapestry of colors and patterns, reflecting the rich cultural heritage of its creators.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [24,40,12],
+    "colors": ["red","gold","silver", "blue"]
+  },
+  {
+    "id": 3,
+    "name": "Torba",
+    "price": 99.00,
+    "image": "/bag-3.png",
+    "backgroundImage": "/bg-bag-3.png",
+    "description": "Adorned with hand-embroidered floral motifs and delicate beadwork, this unique bag adds a touch of bohemian elegance to any ensemble.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [26,37,18],
+    "colors": ["red","gold","silver", "blue"]
+  },
+  {
+    "id": 4,
+    "name": "Mishok",
+    "price": 62.50,
+    "image": "/bag-4.png",
+    "backgroundImage": "/bg-bag-4.png",
+    "description": "This sturdy yet stylish bag is crafted from durable, hand-loomed fabric and embellished with hand-strung wooden and ceramic beads, showcasing a rustic charm.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [20,30,15],
+    "colors": ["red","gold","silver", "blue"]
+  },
+  {
+    "id": 5,
+    "name": "Kulyok",
+    "price": 82.75,
+    "image": "/bag-5.png",
+    "backgroundImage": "/bg-bag-5.png",
+    "description": "Featuring a contemporary design with geometric bead patterns and a soft, supple lining, this handmade bag seamlessly blends modern style with traditional craftsmanship.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [40,27,14],
+    "colors": ["red","gold","silver", "blue"]
+  }
+]

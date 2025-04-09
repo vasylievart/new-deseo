@@ -1,0 +1,204 @@
+[
+  {
+    "id": 1,
+    "categories": [
+      "necklaces"
+    ],
+    "name": "Modern Necklaces",
+    "price": 28,
+    "image": "/necklaces-1.png",
+    "backgroundImage": "/bg-necklaces-1.png",
+    "description": "This delicate pendant features a hand-hammered silver crescent moon, suspended on a fine, adjustable silk cord, perfect for layering or wearing solo. Each hammer strike creates a unique texture, making this necklace a one-of-a-kind celestial treasure.",
+    "materials": [
+      "beads",
+      "river pearls"
+    ],
+    "sizes": [
+      25,
+      32,
+      40
+    ],
+    "colors": [
+      "red",
+      "gold",
+      "silver",
+      "blue"
+    ]
+  },
+  {
+    "id": 2,
+    "categories": [
+      "necklaces"
+    ],
+    "name": "Other necklace",
+    "price": 24.5,
+    "image": "/necklaces-2.png",
+    "backgroundImage": "/bg-necklaces-2.png",
+    "description": "Crafted from vibrant, hand-strung glass beads, this bohemian-inspired necklace showcases a kaleidoscope of colors, with each bead carefully selected for its unique shape and hue. The adjustable macramé closure adds a touch of artisanal charm.",
+    "materials": [
+      "beads",
+      "river pearls"
+    ],
+    "sizes": [
+      16,
+      17,
+      18
+    ],
+    "colors": [
+      "red",
+      "gold",
+      "silver",
+      "blue"
+    ]
+  },
+  {
+    "id": 3,
+    "categories": [
+      "necklaces"
+    ],
+    "name": "King of the Necklaces",
+    "price": 32,
+    "image": "/necklaces-3.png",
+    "backgroundImage": "/bg-necklaces-3.png",
+    "description": "A rustic yet elegant statement piece, this necklace features a raw, polished amber stone, wire-wrapped with intricate copper detailing. The natural variations in the amber mean no two necklaces are exactly alike, each holding its own story.",
+    "materials": [
+      "beads",
+      "river pearls"
+    ],
+    "sizes": [
+      16,
+      17,
+      18
+    ],
+    "colors": [
+      "red",
+      "gold",
+      "silver",
+      "blue"
+    ]
+  },
+  {
+    "id": 4,
+    "categories": [
+      "necklaces"
+    ],
+    "name": "Shit",
+    "price": 33.5,
+    "image": "/necklaces-4.png",
+    "backgroundImage": "/bg-necklaces-4.png",
+    "description": "This minimalist necklace features a single, smooth river stone, hand-drilled and strung on a supple leather cord. The cool, tactile nature of the stone creates a sense of grounding and connection to nature.",
+    "materials": [
+      "beads",
+      "river pearls"
+    ],
+    "sizes": [
+      50,
+      37,
+      28
+    ],
+    "colors": [
+      "red",
+      "gold",
+      "silver",
+      "blue"
+    ]
+  },
+  {
+    "id": 5,
+    "categories": [
+      "necklaces"
+    ],
+    "name": "Ultra Pearl",
+    "price": 38,
+    "image": "/necklaces-5.png",
+    "backgroundImage": "/bg-necklaces-5.png",
+    "description": "A whimsical and charming necklace, featuring a tiny, hand-sculpted ceramic bird, painted with delicate floral details. The miniature artwork is strung on a fine gold chain, adding a touch of playful elegance.",
+    "materials": [
+      "beads",
+      "river pearls"
+    ],
+    "sizes": [
+      33,
+      27,
+      38
+    ],
+    "colors": [
+      "red",
+      "gold",
+      "silver",
+      "blue"
+    ]
+  },
+  {
+    "id": 8,
+    "categories": [
+      "necklaces"
+    ],
+    "name": "Shit of The Neck",
+    "price": 55,
+    "image": "/necklaces-1.png",
+    "backgroundImage": "/bg-necklaces-1.png",
+    "description": "Fucking Shit",
+    "materials": [
+      "Trash"
+    ],
+    "sizes": [
+      44
+    ],
+    "colors": [
+      "black"
+    ]
+  },
+  {
+    "id": 6,
+    "categories": [
+      "necklaces"
+    ],
+    "name": "Modern Necklaces",
+    "price": 28,
+    "image": "/necklaces-1.png",
+    "backgroundImage": "/bg-necklaces-1.png",
+    "description": "This delicate pendant features a hand-hammered silver crescent moon, suspended on a fine, adjustable silk cord, perfect for layering or wearing solo. Each hammer strike creates a unique texture, making this necklace a one-of-a-kind celestial treasure.",
+    "materials": [
+      "beads",
+      "river pearls"
+    ],
+    "sizes": [
+      25,
+      32,
+      40
+    ],
+    "colors": [
+      "red",
+      "gold",
+      "silver",
+      "blue"
+    ]
+  },
+  {
+    "id": 44,
+    "categories": [
+      "necklaces"
+    ],
+    "name": "Other necklace",
+    "price": 24.5,
+    "image": "/necklaces-2.png",
+    "backgroundImage": "/bg-necklaces-2.png",
+    "description": "Crafted from vibrant, hand-strung glass beads, this bohemian-inspired necklace showcases a kaleidoscope of colors, with each bead carefully selected for its unique shape and hue. The adjustable macramé closure adds a touch of artisanal charm.",
+    "materials": [
+      "beads",
+      "river pearls"
+    ],
+    "sizes": [
+      16,
+      17,
+      18
+    ],
+    "colors": [
+      "red",
+      "gold",
+      "silver",
+      "blue"
+    ]
+  }
+]

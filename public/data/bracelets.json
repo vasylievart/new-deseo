@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "name": "Beautiful Bracelet",
+    "price": 35.00,
+    "image": "/bracelet-1.png",
+    "backgroundImage": "/bg-bracelet-1.png",
+    "description": "Woven with intricate, colorful threads and adorned with tiny, hand-knotted charms, this bracelet brings a touch of global artistry to your wrist, each knot telling a story.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [26,27,28],
+    "colors": ["red","gold","silver", "blue"]
+  },
+  {
+    "id": 2,
+    "name": "Better Ring",
+    "price": 32.50,
+    "image": "/bracelet-2.png",
+    "backgroundImage": "/bg-bracelet-2.png",
+    "description": "This supple leather cuff, hand-tooled with a unique, nature-inspired design, gains character with wear, becoming a personalized piece that reflects your journey.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [26,27,28],
+    "colors": ["red","gold","silver", "blue"]
+  },
+  {
+    "id": 1,
+    "name": "Beautiful Bracelet",
+    "price": 35.00,
+    "image": "/bracelet-1.png",
+    "backgroundImage": "/bg-bracelet-1.png",
+    "description": "Woven with intricate, colorful threads and adorned with tiny, hand-knotted charms, this bracelet brings a touch of global artistry to your wrist, each knot telling a story.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [26,27,28],
+    "colors": ["red","gold","silver", "blue"]
+  },
+  {
+    "id": 2,
+    "name": "Better Ring",
+    "price": 32.50,
+    "image": "/bracelet-2.png",
+    "backgroundImage": "/bg-bracelet-2.png",
+    "description": "This supple leather cuff, hand-tooled with a unique, nature-inspired design, gains character with wear, becoming a personalized piece that reflects your journey.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [26,27,28],
+    "colors": ["red","gold","silver", "blue"]
+  }
+]

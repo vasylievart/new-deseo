@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "name": "Beautiful Ring",
+    "price": 21.00,
+    "image": "/earring-1.png",
+    "backgroundImage": "/bg-earring-1.png",
+    "description": "Delicate and lightweight, these earrings feature hand-cut, intricately patterned metalwork, creating a subtle yet captivating shimmer with every turn of your head.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [6,7],
+    "colors": ["red","gold","silver", "blue"]
+  },
+  {
+    "id": 2,
+    "name": "Better Ring",
+    "price": 22.50,
+    "image": "/earring-2.png",
+    "backgroundImage": "/bg-earring-2.png",
+    "description": "Crafted with vibrant, hand-painted ceramic beads, these earrings bring a pop of color and a touch of artisanal flair to your everyday look.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [6,7],
+    "colors": ["red","gold","silver", "blue"]
+  },
+  {
+    "id": 3,
+    "name": "Beautiful Ring",
+    "price": 23.75,
+    "image": "/earring-3.png",
+    "backgroundImage": "/bg-earring-3.png",
+    "description": "These elegant earrings showcase hand-selected, naturally unique gemstones, wire-wrapped with meticulous detail, each pair telling its own story of the earth's beauty.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [6,7],
+    "colors": ["red","gold","silver", "blue"]
+  },
+  {
+    "id": 4,
+    "name": "Better Ring",
+    "price": 25.25,
+    "image": "/earring-4.png",
+    "backgroundImage": "/bg-ring-4.png",
+    "description": "Featuring tiny, hand-sculpted clay flowers, these whimsical earrings add a touch of playful charm, reminiscent of a blooming garden.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [6,7],
+    "colors": ["red","gold","silver", "blue"]
+  },
+  {
+    "id": 5,
+    "name": "Better Ring",
+    "price": 27.10,
+    "image": "/earring-5.png",
+    "backgroundImage": "/bg-ring-5.png",
+    "description": "These statement earrings are made from reclaimed vintage buttons, carefully arranged and hand-assembled, creating a unique, conversation-starting piece of wearable art.",
+    "materials": ["beads", "river pearls"],
+    "sizes": [6,7],
+    "colors": ["red","gold","silver", "blue"]
+  }
+]

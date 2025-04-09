@@ -1,0 +1,24 @@
+[
+  {
+    "id": 291650,
+    "categories": [
+      "bags",
+      "autumn-2025"
+    ],
+    "name": "Avos'ka",
+    "price": 30,
+    "image": "url",
+    "backgroundImage": "url2",
+    "description": "Bag test",
+    "materials": [
+      "Beer",
+      "shit"
+    ],
+    "sizes": [
+      40
+    ],
+    "colors": [
+      "yellow"
+    ]
+  }
+]

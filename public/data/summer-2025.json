@@ -1,0 +1,23 @@
+[
+  {
+    "id": 426917,
+    "categories": [
+      "rings",
+      "summer-2025"
+    ],
+    "name": "Good Rings",
+    "price": 20,
+    "image": "url",
+    "backgroundImage": "url2",
+    "description": "Test Description for this ring.",
+    "materials": [
+      "mierda"
+    ],
+    "sizes": [
+      19
+    ],
+    "colors": [
+      "white"
+    ]
+  }
+]
