@@ -13,6 +13,7 @@ export default function CartDebugPage() {
             fetchCart(storedCartId);
         }
     }, []);
+    console.log("This card was fetched from context and my api ",cart);
 
     return (
         <div className="p-6">

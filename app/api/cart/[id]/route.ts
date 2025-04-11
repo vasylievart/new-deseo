@@ -5,7 +5,9 @@ export async function GET(
     request: NextRequest,
     {params}: {params: {id:string}}
 ) {
-    const cartId = parseInt(params.id);
+    const {id} = await params;
+
+    const cartId = parseInt(id);
 
     if (isNaN(cartId)) {
         return NextResponse.json({ error: "Invalid cartId" }, { status: 400 });

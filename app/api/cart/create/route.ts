@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 
 export async function POST(req: NextRequest) {
     try {
-        const newCart = await prisma.cart.create({
+        const newCart = await prisma..create({
             data: {
             },
         });

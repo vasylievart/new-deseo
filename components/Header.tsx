@@ -13,17 +13,13 @@ import Link from "next/link";
 import {CartProvider} from "@/app/cart-context";
 import CartPopUp from "@/ui/Cart";
 
-interface HeaderProps {
-    cartId: number | null; // Receive cartId as a prop
-}
 
-const Header: React.FC<HeaderProps> = ({cartId}) => {
+
+const Header = () => {
     const {role} : { role: "GUEST" | "USER" | "ADMIN" }  = useUserSession();
     const [cartIsOpen, setCartIsOpen] = useState(false);
     const router = useRouter();
 
-
-    //const {cart, addToCart} = useCart(cartId);
 
     const getDashboardLink = () => {
         if (role === "ADMIN") return "/dashboard/admin";
@@ -75,9 +71,8 @@ const Header: React.FC<HeaderProps> = ({cartId}) => {
                             </button>
                             <CustomSelect options={["ES", "EN", "RU"]}/>
                         </div>
-                        <CartProvider initialCartId={cartId ? cartId.toString() : null}>
-                            <CartPopUp isOpen={cartIsOpen} onClose={() => setCartIsOpen(false)}
-                                             />
+                        <CartProvider>
+                            <CartPopUp isOpen={cartIsOpen} onClose={() => setCartIsOpen(false)}/>
                         </CartProvider>
 
                     </div>

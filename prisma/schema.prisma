@@ -13,14 +13,22 @@ enum UserRole {
   GUEST
 }
 
+enum OrderStatus {
+  PENDING
+  SUCCEEDED
+  CANCELLED
+}
+
 model User {
-  id            String          @id @default(cuid())
-  name          String?
+  id String @id @default(cuid())
+
+  Fullname      String?
   email         String          @unique
   emailVerified DateTime?
   password      String
-  image         String?
   role          UserRole        @default(USER)
+  cart          Cart?
+  orders        Order[]
   accounts      Account[]
   sessions      Session[]
   Authenticator Authenticator[]
@@ -29,37 +37,106 @@ model User {
   updatedAt DateTime @updatedAt
 }
 
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  products Product[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ProductItem {
+  id Int @id @default(autoincrement())
+
+  price       Decimal
+  sizes       Int[]
+  materials   String[]
+  colors      String[]
+  description String
+  cartItems   CartItem[]
+
+  product   Product @relation(fields: [productId], references: [id])
+  productId Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 model Product {
-  id              Int        @id @unique
-  categories      String[]
+  id Int @id @default(autoincrement())
+
   name            String
-  price           Decimal
   image           String
   backgroundImage String?
-  description     String
-  materials       String[]
-  sizes           Int[]
-  colors          String[]
-  createdAt       DateTime   @default(now())
-  CartItems       CartItem[]
+
+  items ProductItem[]
+
+  category   Category? @relation(fields: [categoryId], references: [id])
+  categoryId Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Cart {
-  id        Int        @id @unique @default(autoincrement())
-  createdAt DateTime   @default(now())
-  items     CartItem[]
+  id Int @id @unique @default(autoincrement())
+
+  user   User?   @relation(fields: [userId], references: [id])
+  userId String? @unique
+
+  items CartItem[]
+
+  token String
+
+  totalAmount Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model CartItem {
-  id        Int     @id @unique @default(autoincrement())
-  cartId    Int
-  productId Int
-  quantity  Int     @default(1)
-  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
-  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  id Int @id @unique @default(autoincrement())
+
+  cart   Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  cartId Int
+
+  productItem   ProductItem @relation(fields: [productItemId], references: [id])
+  productItemId Int
+
+  quantity Int @default(1)
 
   @@index([cartId])
-  @@index([productId])
+}
+
+model Order {
+  id Int @id @default(autoincrement())
+
+  user   User?   @relation(fields: [userId], references: [id])
+  userId String?
+
+  token String
+
+  totalAmount Int
+  status      OrderStatus
+  paymentId   String?
+
+  items Json
+
+  fullName        String
+  email           String
+  phone           String
+  country         String
+  city            String
+  postAddress     String
+  deliveryAddress String
+  comment         String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
 }
 
 model Account {
@@ -91,6 +168,8 @@ model Session {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([userId])
 }
 
 model VerificationToken {

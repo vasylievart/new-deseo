@@ -5,7 +5,7 @@ import React, { useState, useEffect } from "react";
 interface Props {
     className?: string;
     initialQuantity?: number;
-    onQuantityChange: (newQuantity: number) => void; // Callback to inform parent
+    onQuantityChange?: (newQuantity: number) => void; // Callback to inform parent
 }
 
 const Counter: React.FC<Props> = ({ className = "", initialQuantity = 1, onQuantityChange }) => {

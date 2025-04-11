@@ -9,7 +9,6 @@ import Footer from "@/components/Footer";
 import {FilterProvider} from "@/utils/FilterContext";
 import Providers from "@/components/Providers";
 import {UserSessionProvider} from "@/utils/UserSessionContext";
-import ClientLayout from "@/components/ClientLayout";
 import {CartProvider} from "@/app/cart-context";
 
 
