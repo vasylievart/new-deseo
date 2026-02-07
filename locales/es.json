@@ -1,0 +1,35 @@
+{
+  "header": {
+    "about-us": "Nosotros",
+    "usage-&-care": "Uso y Cuidado",
+    "shipping-&-return": "Envío y Devolución",
+    "faq": "Preguntas Frecuentes",
+    "jewelry": "Joyas",
+    "collections": "Collecciones",
+    "spring-2025": "Primavera 2025",
+    "summer-2025": "Verano 2025",
+    "autumn-2025": "Otoño 2025",
+    "rings": "Anillos",
+    "necklaces": "Collares",
+    "bracelets": "Pulseras",
+    "earrings": "Pendientes",
+    "accessories": "Accesorios",
+    "bags": "Bolsas",
+    "brooches": "Broches",
+    "outlet": "Outlet"
+  },
+  "hero": {
+    "title": "Descubre tu deseo",
+    "button": "A LA TIENDA"
+  },
+  "footer": {
+    "copyrighting": "Copyright 2025. Todos los derechos reservados",
+    "contacts": "CONTACTOS",
+    "instagram": "Instagram",
+    "whatsapp": "WhatsApp",
+    "email": "Correo Electrónico"
+  },
+  "disclaimer": {
+    "title": "Envío gratuito en España | Envío gratuito en Europa a partir de 50 € | Envío gratuito a nivel mundial a partir de 150 €"
+  }
+}

@@ -4,11 +4,11 @@ import Image from "next/image";
 import Button from "@/components/Button";
 import Counter from "@/components/Counter";
 import formatCurrency from "@/utils/FormatCurrency";
-import FormatSizes from "@/utils/FormatSizes";
 import {useRouter} from "next/navigation";
-import React, {useEffect} from "react";
-import {CartType, Product} from "@/types/cart";
-import {useCartContext} from "@/app/cart-context";
+import React, {useEffect, useMemo, useState} from "react";
+import {useCartStore} from "@/store/cart";
+import {updateItemQuantity} from "@/servies/cart";
+import {CartItem} from "@prisma/client";
 
 interface CartProps {
     isOpen: boolean;
@@ -19,22 +19,46 @@ interface CartProps {
 
 const CartPopUp: React.FC<CartProps> = ({isOpen, onClose, }) => {
     const router = useRouter();
+    const {fetchCartItems, removeCartItem, items} = useCartStore();
 
-    const { cart, fetchCart } = useCartContext();
 
     useEffect(() => {
-        const storedCartId = localStorage.getItem("cartId");
-        if (storedCartId) {
-            fetchCart(storedCartId);
+        if (isOpen){
+            fetchCartItems();
         }
-    }, []);
+    }, [isOpen,fetchCartItems]);
 
-    if(!cart) return null;
+
+    const totalPrice = useMemo(() => {
+        return items.reduce((acc, item) => {
+            return acc + item.price; // Simply sum the `price` field
+        }, 0);
+    }, [items]);
+
+
+    const handleDeleteItem = async (id: number) => {
+        await removeCartItem(id);
+    };
+
+    const handleUpdateItemsQuantity = async (
+        id: number,
+        newQuantity: number,
+    ) => {
+        useCartStore.setState((state) => ({
+            items: state.items.map((item) =>
+                item.id === id ? { ...item, quantity: newQuantity } : item
+            )
+        }));
+
+
+        await updateItemQuantity(id, newQuantity);
+        await fetchCartItems();
+    };
 
     if (!isOpen) return null;
 
-
-    const totalPrice = cart?.items.reduce((sum, item) => sum + Number(item.product.price) * item.quantity, 0);
+    console.log("Items in cart", items);
+    console.log("Total price", totalPrice);
 
     return (
         <div onClick={onClose} className="fixed inset-0 flex items-center justify-end bg-black/30 z-50">
@@ -54,7 +78,7 @@ const CartPopUp: React.FC<CartProps> = ({isOpen, onClose, }) => {
                 </button>
 
                 {/* Cart Content */}
-                {cart?.items.length === 0 ? (
+                {items.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-full">
                         <p>Your cart is empty</p>
                     </div>
@@ -64,30 +88,28 @@ const CartPopUp: React.FC<CartProps> = ({isOpen, onClose, }) => {
 
                         {/* Product List */}
                         <div className="flex flex-col gap-4">
-                            {cart?.items.map((cartItem) => (
+                            {items.map((cartItem) => (
                                 <div key={cartItem.id} className="flex flex-col items-center gap-4">
                                     <div className="flex flex-row items-start w-full gap-4">
                                         <Image
-                                            src={cartItem.product.image}
-                                            alt={cartItem.product.name}
+                                            src={cartItem.image}
+                                            alt={cartItem.name}
                                             width={36}
                                             height={36}
                                             className="rounded-md object-cover"
                                         />
-                                        <div className="flex flex-row gap-4">
-                                            <p className="text-[12px] font-bold">{cartItem.product.name}</p>
-                                            <p className="text-[12px]">{FormatSizes(cartItem.product.sizes)}</p>
-                                            <p className="text-[12px]">{cartItem.product.colors.join(", ")}</p>
-                                            <button className="text-[12px]">x</button>
-                                        </div>
-                                        <div className="flex flex-col gap-2">
-                                            <p className="text-[10px] font-semibold">{formatCurrency(Number(cartItem.product.price))}</p>
+                                        <div className="flex flex-row gap-4 items-center">
+                                            <p className=" w-[160px] text-[12px] font-bold">{cartItem.name}</p>
+                                            <Counter className="h-8" initialQuantity={cartItem.quantity}
+                                                     onChange={(newQty) => handleUpdateItemsQuantity(cartItem.id, newQty)}/>
+                                            <button onClick={() => {handleDeleteItem(cartItem.id)}} className="text-[12px]">x</button>
+                                            <p className="text-[10px] font-semibold">{formatCurrency(Number(cartItem.price))}</p>
                                         </div>
                                     </div>
-
                                 </div>
                             ))}
                         </div>
+
 
                         {/* Total Price & Checkout */}
                         <div style={{left: "30%"}} className="absolute flex flex-col bottom-0">
@@ -104,3 +126,5 @@ const CartPopUp: React.FC<CartProps> = ({isOpen, onClose, }) => {
 };
 
 export default CartPopUp;
+
+

@@ -10,15 +10,21 @@ import CustomSelect from './CustomSelect';
 import {useRouter} from "next/navigation";
 import {useUserSession} from "@/utils/UserSessionContext";
 import Link from "next/link";
-import {CartProvider} from "@/app/cart-context";
 import CartPopUp from "@/ui/Cart";
+import {useLanguage} from "@/hooks/LanguageContext";
+import {SupportedLangs} from "@/utils/i18n";
+import SearchComponent from "@/components/SearchBar";
+
 
 
 
 const Header = () => {
     const {role} : { role: "GUEST" | "USER" | "ADMIN" }  = useUserSession();
+    const [searchIsOpen, setSearchIsOpen] = useState<boolean>(false);
     const [cartIsOpen, setCartIsOpen] = useState(false);
     const router = useRouter();
+    const {t, lang, setLang} = useLanguage();
+
 
 
     const getDashboardLink = () => {
@@ -37,11 +43,11 @@ const Header = () => {
                 <div className="w-auto py-auto">
                     <div className="w-auto h-auto px-5 py-5 flex flex-row items-center justify-center">
                         <div className="w-auto h-auto px-2 relative">
-                            <AboutUs options={[
-                                {label: "About Us", path: "/about-us"},
-                                {label: "Usage & Care", path: "/usage-&-care"},
-                                {label: "Shipping & Return", path: "/shipping-&-return"},
-                                {label: "FAQ", path: "/faq"}
+                            <AboutUs defaultValue={t("header.about-us")} options={[
+                                {label: t("header.about-us"), path: "/about-us"},
+                                {label: t("header.usage-&-care"), path: "/usage-&-care"},
+                                {label: t("header.shipping-&-return"), path: "/shipping-&-return"},
+                                {label: t("header.faq"), path: "/faq"}
                             ]}/>
                         </div>
                         <div className="w-auto h-auto px-2 relative">
@@ -62,19 +68,17 @@ const Header = () => {
                             <Link href={getDashboardLink()} className="w-6 h-6 mr-[18px] cursor-pointer">
                                 <User strokeWidth={1} size={24} className="relative"/>
                             </Link>
-                            <a className="w-6 h-6 mr-[18px] cursor-pointer">
+                            <button onClick={() => setSearchIsOpen(true)} className="w-6 h-6 mr-[18px] cursor-pointer">
                                 <Search strokeWidth={1} size={24} className="relative"/>
-                            </a>
+                                {searchIsOpen && <SearchComponent onClose={() => setSearchIsOpen(false)}/>}
+                            </button>
                             <button className="w-6 h-6 mr-[18px] cursor-pointer"
                                     onClick={() => {console.log("Button was clicked");  setCartIsOpen(true)}}>
                                 <ShoppingBag strokeWidth={1} size={24} className="relative"/>
                             </button>
-                            <CustomSelect options={["ES", "EN", "RU"]}/>
+                            <CustomSelect<SupportedLangs> value={lang} onChange={setLang} options={["es", "en", "rus"]}/>
                         </div>
-                        <CartProvider>
-                            <CartPopUp isOpen={cartIsOpen} onClose={() => setCartIsOpen(false)}/>
-                        </CartProvider>
-
+                        <CartPopUp isOpen={cartIsOpen} onClose={() => setCartIsOpen(false)}/>
                     </div>
                 </div>
             </div>

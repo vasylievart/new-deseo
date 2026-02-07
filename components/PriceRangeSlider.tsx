@@ -16,6 +16,7 @@ const PriceRangeSlider: React.FC<PriceRangeSliderProps> = ({ min, max, priceValu
     const handlePriceChange = (values: number[]) => {
         setLocalValues(values);
         onChange(values);
+        console.log("Price shit", values);
     };
 
     return (

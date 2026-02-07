@@ -1,0 +1,36 @@
+{
+  "header": {
+    "about-us": "About us",
+    "usage-&-care": "Usage & Care",
+    "shipping-&-return": "Shipping & Return",
+    "faq": "FAQ",
+    "jewelry": "Jewelry",
+    "collections": "Collections",
+    "spring-2025": "Spring 2025",
+    "summer-2025": "Summer 2025",
+    "autumn-2025": "Autumn 2025",
+    "rings": "Rings",
+    "necklaces": "Necklaces",
+    "bracelets": "Bracelets",
+    "earrings": "Earrings",
+    "accessories": "Accessories",
+    "bags": "Bags",
+    "brooches": "Brooches",
+    "outlet": "Outlet"
+  },
+  "hero": {
+    "title": "Discover your desire",
+    "button": "GO TO SHOP"
+  },
+  "footer": {
+    "copyrighting": "Copyright 2025. All rights reserved",
+    "contacts": "CONTACTS",
+    "instagram": "Instagram",
+    "whatsapp": "WhatsApp",
+    "email": "Email"
+  },
+  "disclaimer": {
+    "title": "Free delivery in Spain | Europe free delivery above 50€ | World free shipping above 150€"
+  }
+}
+

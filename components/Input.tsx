@@ -3,7 +3,7 @@ import React, {ChangeEvent, RefObject} from "react";
 interface InputProps {
     label: string;
     value: string | string[];
-    onChange: (value: string) => void;
+    onChange: (value: string) => void | ChangeEvent<HTMLInputElement>;
     type: string;
     placeholder?: string;
     name?: string;

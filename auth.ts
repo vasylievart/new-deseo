@@ -41,7 +41,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             throw new Error("Invalid credentials.");
           }
 
-          return { id: user.id, name: user.name, email: user.email, role: user.role };
+          return { id: user.id, name: user.fullName, email: user.email, role: user.role };
         } catch (error: any) {
           if (error.name === "ZodError") {
             const errorMessages = error.issues.map((issue: any) => issue.message).join(", ");

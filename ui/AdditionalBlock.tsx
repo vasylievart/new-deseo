@@ -4,12 +4,29 @@ import React, {useState} from 'react';
 import Description from "@/ui/Description";
 import Reviews from "@/ui/Reviews";
 
-interface Props {
-    description: string;
-    title: string;
+type ReviewType = {
+    id: number;
+    rating: number;
+    comment: string;
+    productId: number;
+    user: {
+        fullName: string;
+        email: string;
+    };
+    userId: number;
+    createdAt: Date;
 }
 
-const AdditionalBlock: React.FC<Props> = ({description, title}) => {
+interface Props {
+    className?: string;
+    description: string;
+    title: string;
+    reviews: ReviewType;
+    productId: number;
+}
+
+const AdditionalBlock: React.FC<Props> = ({description, title, reviews, productId}) => {
+
 
     const [isDescription, setIsDescription] = useState(true);
     return (
@@ -24,7 +41,7 @@ const AdditionalBlock: React.FC<Props> = ({description, title}) => {
             </div>
             <div className="flex flex-col">
                 {isDescription ? <Description description={description} title={title}/> :
-                    <Reviews productName={productName} reviews={reviews}/>}
+                    <Reviews productName={title} reviews={reviews} productIdParent={productId}/>}
             </div>
 
         </div>

@@ -1,0 +1,470 @@
+[
+  {
+    "id": 1,
+    "country": "Germany",
+    "cost": 14.60,
+    "zona": "eu 1"
+  },
+  {
+    "id": 2,
+    "country": "Austria",
+    "cost": 14.60,
+    "zona": "eu 1"
+  },
+  {
+    "id": 3,
+    "country": "Guernsey Bay",
+    "cost": 14.6,
+    "zona": "eu 1"
+  },
+  {
+    "id": 4,
+    "country": "Belgium",
+    "cost": 14.6,
+    "zona": "eu 1"
+  },
+  {
+    "id": 5,
+    "country": "Denmark",
+    "cost": 14.60,
+    "zona": "eu 1"
+  },
+  {
+    "id": 6,
+    "country": "France",
+    "cost": 14.60,
+    "zona": "eu 1"
+  },
+  {
+    "id": 7,
+    "country": "Gibraltar",
+    "cost": 14.6,
+    "zona": "eu 1"
+  },
+  {
+    "id": 8,
+    "country": "Greece",
+    "cost": 14.6,
+    "zona": "eu 1"
+  },
+  {
+    "id": 9,
+    "country": "Ireland",
+    "cost": 14.60,
+    "zona": "eu 1"
+  },
+  {
+    "id": 10,
+    "country": "Italy",
+    "cost": 14.60,
+    "zona": "eu 1"
+  },
+  {
+    "id": 11,
+    "country": "Jersey",
+    "cost": 14.6,
+    "zona": "eu 1"
+  },
+  {
+    "id": 12,
+    "country": "Luxembourg",
+    "cost": 14.6,
+    "zona": "eu 1"
+  },
+  {
+    "id": 13,
+    "country": "Monaco",
+    "cost": 14.60,
+    "zona": "eu 1"
+  },
+  {
+    "id": 14,
+    "country": "Norway",
+    "cost": 14.60,
+    "zona": "eu 1"
+  },
+  {
+    "id": 15,
+    "country": "Netherlands",
+    "cost": 14.6,
+    "zona": "eu 1"
+  },
+  {
+    "id": 16,
+    "country": "Portugal",
+    "cost": 14.6,
+    "zona": "eu 1"
+  },
+  {
+    "id": 17,
+    "country": "United Kingdom",
+    "cost": 14.60,
+    "zona": "eu 1"
+  },
+  {
+    "id": 18,
+    "country": "San Marino",
+    "cost": 14.60,
+    "zona": "eu 1"
+  },
+  {
+    "id": 19,
+    "country": "Sweden",
+    "cost": 14.6,
+    "zona": "eu 1"
+  },
+  {
+    "id": 20,
+    "country": "Switzerland",
+    "cost": 14.6,
+    "zona": "eu 1"
+  },
+  {
+    "id": 21,
+    "country": "Vatican",
+    "cost": 14.6,
+    "zona": "eu 1"
+  },
+  {
+    "id": 22,
+    "country": "Algeria",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 23,
+    "country": "Bulgaria",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 24,
+    "country": "Cyprus",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 25,
+    "country": "Croatia",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 26,
+    "country": "Slovakia",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 27,
+    "country": "Slovenia",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 28,
+    "country": "Estonia",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 29,
+    "country": "Finland",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 30,
+    "country": "Greenland",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 31,
+    "country": "Hungary",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 32,
+    "country": "Iceland",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 33,
+    "country": "Faroe Islands",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 34,
+    "country": "Kosovo",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 35,
+    "country": "Latvia",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 36,
+    "country": "Liechtenstein",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 37,
+    "country": "Lithuania",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 38,
+    "country": "Morocco",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 39,
+    "country": "Montenegro",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 40,
+    "country": "Poland",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 41,
+    "country": "Czech Republic",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 42,
+    "country": "Romania",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 43,
+    "country": "Tunisia",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 44,
+    "country": "Russia",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 45,
+    "country": "Ukraine",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 46,
+    "country": "Belarus",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 47,
+    "country": "Bosnia and Herzegovina",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 48,
+    "country": "Macedonia",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 49,
+    "country": "Malta",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 50,
+    "country": "Moldova",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 51,
+    "country": "Serbia",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 52,
+    "country": "Türkiye",
+    "cost": 16.25,
+    "zona": "eu 2"
+  },
+  {
+    "id": 53,
+    "country": "Argentina",
+    "cost": 17.85,
+    "zona": "am"
+  },
+  {
+    "id": 54,
+    "country": "Aruba",
+    "cost": 17.85,
+    "zona": "am"
+  },
+  {
+    "id": 55,
+    "country": "Barbados",
+    "cost": 17.85,
+    "zona": "am"
+  },
+  {
+    "id": 56,
+    "country": "Brazil",
+    "cost": 17.85,
+    "zona": "am"
+  },
+  {
+    "id": 57,
+    "country": "Canada",
+    "cost": 17.85,
+    "zona": "am"
+  },
+  {
+    "id": 58,
+    "country": "Colombia",
+    "cost": 17.85,
+    "zona": "am"
+  },
+  {
+    "id": 59,
+    "country": "The United States",
+    "cost": 17.85,
+    "zona": "am"
+  },
+  {
+    "id": 60,
+    "country": "Mexico",
+    "cost": 17.85,
+    "zona": "am"
+  },
+  {
+    "id": 61,
+    "country": "Dominican Republic",
+    "cost": 17.85,
+    "zona": "am"
+  },
+  {
+    "id": 62,
+    "country": "Saudi Arabia",
+    "cost": 19.15,
+    "zona": "as-oc"
+  },
+  {
+    "id": 63,
+    "country": "Australia",
+    "cost": 19.15,
+    "zona": "as-oc"
+  },
+  {
+    "id": 64,
+    "country": "South Korea",
+    "cost": 19.15,
+    "zona": "as-oc"
+  },
+  {
+    "id": 65,
+    "country": "United Arab Emirates",
+    "cost": 17.85,
+    "zona": "as-oc"
+  },
+  {
+    "id": 66,
+    "country": "Georgia",
+    "cost": 19.15,
+    "zona": "as-oc"
+  },
+  {
+    "id": 67,
+    "country": "Hong Kong",
+    "cost": 19.15,
+    "zona": "as-oc"
+  },
+  {
+    "id": 64,
+    "country": "Indonesia",
+    "cost": 19.15,
+    "zona": "as-oc"
+  },
+  {
+    "id": 65,
+    "country": "Israel",
+    "cost": 17.85,
+    "zona": "as-oc"
+  },
+  {
+    "id": 66,
+    "country": "Japan",
+    "cost": 19.15,
+    "zona": "as-oc"
+  },
+  {
+    "id": 67,
+    "country": "Lebanon",
+    "cost": 19.15,
+    "zona": "as-oc"
+  },
+  {
+    "id": 68,
+    "country": "Malaysia",
+    "cost": 19.15,
+    "zona": "as-oc"
+  },
+  {
+    "id": 69,
+    "country": "New Zealand",
+    "cost": 17.85,
+    "zona": "as-oc"
+  },
+  {
+    "id": 70,
+    "country": "Singapore",
+    "cost": 19.15,
+    "zona": "as-oc"
+  },
+  {
+    "id": 69,
+    "country": "Thailand",
+    "cost": 17.85,
+    "zona": "as-oc"
+  },
+  {
+    "id": 70,
+    "country": "Egypt",
+    "cost": 16.10,
+    "zona": "af"
+  },
+  {
+    "id": 71,
+    "country": "South Africa",
+    "cost": 16.10,
+    "zona": "af"
+  },
+  {
+    "id": 72,
+    "country": "Swaziland",
+    "cost": 16.10,
+    "zona": "af"
+  }
+]

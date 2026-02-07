@@ -3,7 +3,7 @@ const formatPrice = (price: number ): string => {
         style: "currency",
         currency: "EUR",
         minimumFractionDigits: 2, // Ensures two decimal places
-    }).format(price);
+    }).format(price/100);
 };
 
 export default formatPrice;

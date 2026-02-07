@@ -1,33 +1,82 @@
-import React, {useState} from 'react';
+import React, {useCallback, useEffect} from 'react';
 import Input from "@/components/Input";
-import Button from "@/components/Button";
 import Textarea from "@/components/Textarea";
 
-const AccountDetails = () => {
-    const [formData, setFormData] = useState({
-        name: "",
-        surname: "",
-        username: "",
-        email: "",
-        country: "",
-        city: "",
-        deliveryAddress: "",
-        postAddress: "",
-        directionDetails: "",
-        comment: ""
-    });
+interface FormData {
+    name: string;
+    surname: string;
+    email: string;
+    country: string;
+    city: string;
+    deliveryAddress: string;
+    postAddress: string;
+    directionDetails: string;
+    comment: string;
+}
 
+interface PaymentDetailsProps {
+    formData: FormData;
+    setFormData: React.Dispatch<React.SetStateAction<FormData>>;
+    token: string | null;
+    onSubmitExternal?: (submit: () => Promise<boolean>) => void; // Changed prop name
+}
+
+const PaymentDetails: React.FC<PaymentDetailsProps> = ({ formData, setFormData, token, onSubmitExternal }) => {
     const handleChange = (field: string) => (value: string) => {
         setFormData((prev) => ({
             ...prev,
             [field]: value,
-        }))
-    }
+        }));
+    };
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        console.log("Form Data:",  formData);
-    }
+    const handleSubmit = useCallback(async (): Promise<boolean> => {
+        console.log("Form Data:", formData);
+
+        if (!token) {
+            console.error("Missing token.");
+            return false;
+        }
+
+        try {
+            const response = await fetch(`/api/order/${token}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    fullName: formData.name + " " + formData.surname,
+                    email: formData.email,
+                    phone: "",
+                    country: formData.country,
+                    city: formData.city,
+                    deliveryAddress: formData.deliveryAddress,
+                    postAddress: formData.postAddress,
+                    comment: formData.comment,
+                }),
+            });
+
+
+            if (!response.ok) {
+                console.error("Failed to update order");
+                return false;
+            }
+
+            const updatedOrder = await response.json();
+            console.log("Order updated:", updatedOrder);
+            return true;
+
+        } catch (error) {
+            console.error(error);
+            return false;
+        }
+    },[formData, token]);
+
+    useEffect(() => {
+        if (onSubmitExternal) {
+            onSubmitExternal(handleSubmit); // Pass handleSubmit
+        }
+    }, [onSubmitExternal, handleSubmit]); // Add handleSubmit to the dependency array
+
     return (
         <div className="flex flex-col gap-2">
             <span className="flex justify-center text-[24px] font-bold mt-2">Payment Information</span>
@@ -48,13 +97,6 @@ const AccountDetails = () => {
                         onChange={handleChange("surname")}
                         type="text"
                         className="flex-1"
-                    />
-                    <Input
-                        label="Username *"
-                        name="username"
-                        value={formData.username}
-                        onChange={handleChange("username")}
-                        type="text"
                     />
                     <Input
                         label="Email *"
@@ -80,8 +122,8 @@ const AccountDetails = () => {
                             type="text"
                         />
                         <Input
-                            label="Post Address *"
-                            name="postAddress"
+                            label="Delivery Address *"
+                            name="deliveryAddress"
                             value={formData.deliveryAddress}
                             onChange={handleChange("deliveryAddress")}
                             type="text"
@@ -113,8 +155,7 @@ const AccountDetails = () => {
                 </form>
             </div>
         </div>
-    )
-        ;
+    );
 };
 
-export default AccountDetails;
+export default PaymentDetails;

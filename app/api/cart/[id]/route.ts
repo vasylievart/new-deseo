@@ -1,38 +1,75 @@
-import { prisma } from "@/lib/prisma";
-import { NextRequest, NextResponse } from "next/server";
+import {NextRequest, NextResponse} from "next/server";
+import {prisma} from "@/lib/prisma";
+import {updateCartTotalAmount} from "@/lib/update-cart-total-amount.";
 
-export async function GET(
-    request: NextRequest,
-    {params}: {params: {id:string}}
-) {
-    const {id} = await params;
-
-    const cartId = parseInt(id);
-
-    if (isNaN(cartId)) {
-        return NextResponse.json({ error: "Invalid cartId" }, { status: 400 });
-    }
-
+export async function PATCH(req: NextRequest, {params}:{params: {id: string}}) {
     try {
-        const cart = await prisma.cart.findUnique({
-            where: { id: cartId },
-            include: {
-                items: {
-                    include: {
-                        product: true,
-                    },
-                },
+        const id = Number(params.id);
+        const data = (await req.json()) as {quantity: number};
+        const token = req.cookies.get("cartToken")?.value;
+
+        if (!token) {
+           return NextResponse.json({error: "Cart token not found"});
+        }
+
+        const cartItem = await prisma.cartItem.findFirst({
+            where: {
+                id,
+            },
+        }) ;
+
+        if (!cartItem) {
+            return NextResponse.json({error: "Cart item not found"});
+        }
+
+        await prisma.cartItem.update({
+            where: {
+                id,
+            },
+            data: {
+                quantity: data.quantity,
             },
         });
 
-        if (!cart) {
-            return NextResponse.json({ error: "Cart not found" }, { status: 404 });
-        }
+        const updatedUserCart = await updateCartTotalAmount(token);
 
-        return NextResponse.json(cart);
+        return NextResponse.json(updatedUserCart);
     } catch (error) {
-        console.error("Error fetching cart:", error);
-        return NextResponse.json({ error: "Failed to fetch cart" }, { status: 500 });
+        console.log("[CART_PATCH] Server error", error);
+        return NextResponse.json({ error: "Failed updating cart" }, {status: 500});
     }
 }
 
+export async function DELETE(req: NextRequest, {params}:{params: {id: string}}) {
+    try {
+        const id = Number(params.id);
+        const token = req.cookies.get("cartToken")?.value;
+
+        if (!token) {
+            return NextResponse.json({error: "Cart token not found"});
+        }
+
+        const cartItem = await prisma.cartItem.findFirst({
+            where: {
+                id: Number(params.id),
+            },
+        });
+
+        if (!cartItem) {
+            return NextResponse.json({error: "Cart item not found"});
+        }
+
+        await prisma.cartItem.delete({
+            where: {
+                id: Number(params.id),
+            }
+        });
+
+        const updatedUserCart = await updateCartTotalAmount(token);
+
+        return NextResponse.json(updatedUserCart);
+    } catch (error) {
+        console.log("[CART_DELETE] Server error", error);
+        return NextResponse.json({message: "Failed to delete cart"}, {status: 500});
+    }
+}

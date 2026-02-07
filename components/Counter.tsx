@@ -1,42 +1,42 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, {useEffect, useState} from "react";
+
 
 interface Props {
     className?: string;
-    initialQuantity?: number;
-    onQuantityChange?: (newQuantity: number) => void; // Callback to inform parent
+    initialQuantity: number;
+    onChange?: (newQuantity: number) => void;
 }
 
-const Counter: React.FC<Props> = ({ className = "", initialQuantity = 1, onQuantityChange }) => {
+const Counter: React.FC<Props> = ({
+                                      className = "",
+                                      initialQuantity = 1,
+                                      onChange}) => {
     const [count, setCount] = useState(initialQuantity);
-
+    
     useEffect(() => {
-        onQuantityChange(count); // Inform parent when count changes
-    }, [count, onQuantityChange]);
+        setCount(initialQuantity)
+    }, [initialQuantity]);
 
-    const decrement = () => {
-        if (count > 1) {
-            setCount(count - 1);
-        }
-        // Optionally handle minimum quantity (e.g., disabling the button)
-    };
 
-    const increment = () => {
-        setCount(count + 1);
+    const changeQuantity = (delta: number) => {
+        const newCount = Math.max(1, count + delta);
+        setCount(newCount);
+        onChange?.(newCount);
     };
 
     return (
         <div className={`flex items-center border border-text_green opacity-80 p-1 ${className}`}>
             <button
-                onClick={decrement}
+                onClick={() => changeQuantity(-1)}
                 className="w-4 h-4 flex items-center justify-center text-[10px]"
             >
                 -
             </button>
-            <p className="flex items-center w-6 text-center text-[10px] pt-0.5">{count}</p>
+            <p className="flex items-center justify-center w-6 text-center text-[10px] pt-0.5">{count}</p>
             <button
-                onClick={increment}
+                onClick={() => changeQuantity(1)}
                 className="w-4 h-4 flex items-center justify-center text-[10px]"
             >
                 +

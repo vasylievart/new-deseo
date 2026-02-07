@@ -7,27 +7,42 @@ import { useFilter } from "@/utils/FilterContext";
 import FilterSidebar from "@/components/FilterSidebar";
 import Sort from "@/components/Sort";
 import type {CartType} from "@/ui/Cart";
+import {Category, Color, Material, Product, Size} from "@prisma/client";
+import TestThumbnail from "@/components/TestThumbnail";
 
-export type Product = {
+type ProductType  = {
     id: number;
-    categories: string[];
     name: string;
-    price: number;
     image: string;
     backgroundImage: string;
-    materials: string[];
-    sizes: number[];
-    colors: string[];
-    createdAt: string;
-};
+    isOnSale: boolean;
+    category: Category[]
+    items: ProductItem[];
+    createdAt: Date;
+}
+
+
+type Category = {
+    name: string;
+}
+
+type ProductItem = {
+    sizes: Size[];
+    materials: Material[];
+    colors: Color[];
+    price: number;
+    salePrice: number;
+}
+
+
 
 const Page: React.FC = () => {
-    const [products, setProducts] = useState<Product[]>([]);
-    const [sortedProducts, setSortedProducts] = useState<Product[]>([]);
+    const [products, setProducts] = useState<ProductType[]>([]);
+    const [sortedProducts, setSortedProducts] = useState<ProductType[]>([]);
     const { minPrice, maxPrice, selectedMaterials, selectedSizes } = useFilter();
     const [sortType, setSortType] = useState<string>("");
-    const [cartId, setCartId] = useState<number | null>(null);
-    const [cart, setCart] = useState<CartType | null>(null);
+   // const [cartId, setCartId] = useState<number | null>(null);
+    //const [cart, setCart] = useState<CartType | null>(null);
 
     // Get category from URL params
     const searchParams = useSearchParams();
@@ -41,8 +56,9 @@ const Page: React.FC = () => {
                 if (!res.ok) {
                     throw new Error("Failed to fetch products");
                 }
-                const data: Product[] = await res.json();
+                const data: ProductType[] = await res.json();
                 setProducts(data);
+                console.log("jewelry data", data);
             } catch (error) {
                 console.error("Error fetching products:", error);
             }
@@ -52,13 +68,30 @@ const Page: React.FC = () => {
 
     // Filter & Sort products
     useEffect(() => {
-        let filteredProducts = products.filter(product =>
-            (!category || product.categories.includes(category)) &&
-            product.price >= minPrice &&
-            product.price <= maxPrice &&
-            (selectedMaterials.length === 0 || product.materials.some(material => selectedMaterials.includes(material))) &&
-            (selectedSizes.length === 0 || product.sizes.some(size => selectedSizes.includes(size)))
-        );
+        let filteredProducts = products.filter(product => {
+            const matchesAtLeastOneItem = product.items.some(item => {
+                const priceMatch = item.price >= minPrice && item.price <= maxPrice;
+
+                const materialMatch = selectedMaterials.length === 0 ||
+                    item.materials.some(material => selectedMaterials.includes(material.name) );
+
+                const sizeMatch = selectedSizes.length === 0 ||
+                    item.sizes.some(size => selectedSizes.includes(size.value));
+
+                return priceMatch && materialMatch && sizeMatch;
+            });
+            return matchesAtLeastOneItem;
+        });
+        console.log("first filtered products", filteredProducts);
+
+        if (category) {
+            filteredProducts = filteredProducts.filter(product =>
+            product.category.some(cat => cat.name === category)
+            );
+        }
+
+        const getLowestPrice = (items: ProductItem[]) =>
+            Math.min(...items.map(item => item.salePrice || item.price));
 
         // Sorting logic
         if (sortType === "oldest") {
@@ -66,15 +99,19 @@ const Page: React.FC = () => {
         } else if (sortType === "newest") {
             filteredProducts = [...filteredProducts].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
         } else if (sortType === "cheapest") {
-            filteredProducts = [...filteredProducts].sort((a, b) => a.price - b.price);
+            filteredProducts = [...filteredProducts].sort((a, b) => getLowestPrice(a.items) - getLowestPrice(b.items));
         } else if (sortType === "expensive") {
-            filteredProducts = [...filteredProducts].sort((a, b) => b.price - a.price);
+            filteredProducts = [...filteredProducts].sort((a, b) => getLowestPrice(b.items) - getLowestPrice(a.items) );
         }
 
         setSortedProducts(filteredProducts);
+        console.log("filteredProducts", filteredProducts);
     }, [products, minPrice, maxPrice, selectedMaterials, selectedSizes, sortType, category]);
+    console.log("Sorted results",products, minPrice, maxPrice, selectedMaterials, selectedSizes, sortType, category );
+    console.log("Sorted products", sortedProducts);
 
-    useEffect(() => {
+
+    /*useEffect(() => {
         const fetchOrCreateCart = async () => {
             const storedCartId = localStorage.getItem('cartId');
 
@@ -134,7 +171,7 @@ const Page: React.FC = () => {
                 console.error('Error fetching updated cart:', error);
             }
         }
-    }, [cartId]);
+    }, [cartId]);*/
 
 
     return (
@@ -147,7 +184,7 @@ const Page: React.FC = () => {
                 <h1 className="text-[32px] font-bold capitalize">{category ? category : "All Products"}</h1>
             </div>
                 {sortedProducts.length > 0 ? (
-                    sortedProducts.map(product => <Thumbnail key={product.id} product={product} cartId={cartId}  />)
+                    sortedProducts.map(product => <TestThumbnail key={product.id} product={product} />)
                 ) : (
                     <p className="text-center w-full text-gray-500">Loading products...</p>
                 )}

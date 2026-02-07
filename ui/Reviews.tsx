@@ -1,32 +1,44 @@
 "use client"
-import React, { useState, useRef } from "react";
+import React, {useRef} from "react";
 import RatingInput from "@/components/RatingInput";
 import Button from "@/components/Button";
 import Input from "@/components/Input";
 import Textarea from "@/components/Textarea";
+import {useMakeReview} from "@/hooks/products/useMakeReview";
 
-interface Review {
-    user: string;
-    review: string;
-    rate: number;
+type ReviewType = {
+    id: number;
+    rating: number;
+    comment: string;
+    productId: number;
+    user: {
+        fullName: string;
+        email: string;
+    };
+    userId: number;
     createdAt: Date;
 }
 
+interface ReviewProps {
+    reviews: ReviewType[]
+    productName: string;
+    productIdParent: number;
+}
 
-
-const Reviews: React.FC<{ productName: string; reviews: Review[] }> = ({ productName, reviews }) => {
-    const [rating, setRating] = useState<number>(4);
-    const [comment, setComment] = useState<string>("");
-    const [userNameState, setUserNameState] = useState<string>("");
-    const [emailState, setEmailState] = useState<string>("");
-
+const Reviews: React.FC<ReviewProps> = ({ productName, reviews, productIdParent }) => {
+    const {
+        rating,
+        emailState,
+        userNameState,
+        comment,
+        handleSubmit,
+        setComment,
+        setUserNameState,
+        setEmailState,
+        setRating
+    } = useMakeReview(productName, reviews, productIdParent);
     const userNameRef = useRef<HTMLInputElement>(null);
     const emailRef = useRef<HTMLInputElement>(null);
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        console.log("Review submitted:", { userName: userNameState, email: emailState, rating, comment });
-    };
 
     return (
         <div className="w-full h-full flex flex-col gap-4 px-60px ">
@@ -40,7 +52,7 @@ const Reviews: React.FC<{ productName: string; reviews: Review[] }> = ({ product
                     type="text"
                     value={userNameState}
                     onChange={(value) => setUserNameState(value)}
-                    name="userName"
+                    name="fullName"
                     placeholder="Name or nickname"
                     className="w-full mb-2"
                     label="User Name"
@@ -72,19 +84,19 @@ const Reviews: React.FC<{ productName: string; reviews: Review[] }> = ({ product
                 </Button>
             </form>
 
-            {/* Display Existing Reviews */}
             {reviews.length > 0 && (
                 <div className="mt-6">
                     <h2 className="text-lg font-semibold">All Reviews</h2>
                     <ul className="space-y-2 mt-2">
                         {reviews.map((review, index) => (
                             <li key={index} className="p-2 border rounded-md">
-                                <h3 className="text-[14px] mb-1">{review.user}</h3>
-                                <p className="text-[12px] mb-1">{review.review}</p>
-                                <RatingInput onChange={()=> {}} value={review.rate}/>
+                                <h3 className="text-[14px] mb-1">{review.user.fullName}</h3>
+                                <p className="text-[12px] mb-1">{review.comment}</p>
+                                <RatingInput onChange={()=> {}} value={review.rating}/>
                                 <p className="text-[12px]">Reviewed on: {new Date(review.createdAt).toLocaleDateString()}</p>
                             </li>
-                        ))}
+                        ))
+}
                     </ul>
                 </div>
             )}
@@ -93,4 +105,3 @@ const Reviews: React.FC<{ productName: string; reviews: Review[] }> = ({ product
 };
 
 export default Reviews;
-

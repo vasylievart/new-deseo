@@ -1,4 +1,4 @@
-const formatSizes = (sizes: number[]): string => {
-    return sizes.map((size) => `${size} ⌀`).join(', ');
+const formatSizes = (size: number): string => {
+    return  `${size} ⌀`;
 };
 export default formatSizes;
